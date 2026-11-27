@@ -12,7 +12,8 @@ ARG NEXT_PUBLIC_SITE_NAME="Teman Tutor"
 ARG NEXT_PUBLIC_WA_NUMBER=""
 ENV NEXT_TELEMETRY_DISABLED=1 TZ=Asia/Jakarta \
     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} NEXT_PUBLIC_SITE_NAME=${NEXT_PUBLIC_SITE_NAME} NEXT_PUBLIC_WA_NUMBER=${NEXT_PUBLIC_WA_NUMBER}
-RUN pnpm build && pnpm prune --prod
+# Tanpa prune: next.config.mjs mengimpor @next/bundle-analyzer (devDependency) saat runtime.
+RUN pnpm build
 
 FROM node:22-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends tini && rm -rf /var/lib/apt/lists/*
